@@ -1,0 +1,6 @@
+[
+  { "code": "TOURISM", "name": "Turizam" },
+  { "code": "BUSINESS", "name": "Poslovno" },
+  { "code": "STUDY", "name": "Studije" },
+  { "code": "TRANSIT", "name": "Tranzit" }
+]
