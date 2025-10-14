@@ -6,7 +6,7 @@ const GH_OWNER = process.env.GITHUB_OWNER || "Paxica";
 const GH_REPO = process.env.GITHUB_REPO || "visa-eligibility-engine";
 const GH_REF = process.env.GITHUB_REF || "main";
 const GH_BASE_PATH = (process.env.GITHUB_BASE_PATH || "visa-engine").replace(/\/+$/, "");
-const GH_TOKEN = process.env.GITHUB_TOKEN || "";
+const GH_TOKEN = process.env.GITHUB_TOKEN || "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";
 
 function fullRaw(p) {
   return `${RAW_BASE}/${p.replace(/^\/+/, "")}`;
