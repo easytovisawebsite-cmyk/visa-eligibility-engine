@@ -1,7 +1,7 @@
 // Simple Node.js serverless function for Vercel
 const GH_RAW_BASE =
   process.env.GH_RAW_BASE ||
-  "https://raw.githubusercontent.com/Paxica/visa-eligibility-engine/main";
+  "https://raw.githubusercontent.com/Paxica/visa-eligibility-engine/main/visa-engine";
 
 let cache = {};
 let cacheTime = 0;
