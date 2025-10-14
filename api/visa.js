@@ -27,7 +27,7 @@ async function fetchViaRaw(path) {
 async function fetchViaGithubAPI(path) {
   // /repos/{owner}/{repo}/contents/{path}?ref={branch}
   const contentPath = `${GH_BASE_PATH}/${path.replace(/^\/+/, "")}`;
-  const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${contentPath}?ref=${encodeURIComponent(GH_REF)}`;
+  const apiUrl = `https://api.github.com/${GH_OWNER}/${GH_REPO}/${contentPath}?ref=${encodeURIComponent(GH_REF)}`;
   const headers = { Accept: "application/vnd.github+json" };
   if (GH_TOKEN) headers.Authorization = `Bearer ${GH_TOKEN}`;
 
