@@ -25,19 +25,19 @@ async function fetchViaRaw(path) {
 }
 
 async function fetchViaGithubAPI(path) {
-  // /repos/{owner}/{repo}/contents/{path}?ref={branch}
   const contentPath = `${GH_BASE_PATH}/${path.replace(/^\/+/, "")}`;
-  const apiUrl = `https://api.github.com/${GH_OWNER}/${GH_REPO}/${contentPath}?ref=${encodeURIComponent(GH_REF)}`;
+  const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${contentPath}?ref=${encodeURIComponent(GH_REF)}`;
   const headers = { Accept: "application/vnd.github+json" };
   if (GH_TOKEN) headers.Authorization = `Bearer ${GH_TOKEN}`;
 
   const r = await fetch(apiUrl, { headers, cache: "no-store" });
   if (!r.ok) throw new Error(`GitHub API ${r.status} for ${apiUrl}`);
-  const data = await r.json(); // { content: base64, encoding: 'base64', ... }
+  const data = await r.json();
   if (!data?.content || data.encoding !== "base64") throw new Error("Unexpected GitHub API response");
   const txt = Buffer.from(data.content, "base64").toString("utf8");
   return JSON.parse(txt);
 }
+
 
 let cache = {}, cacheTime = 0;
 async function getJSON(path) {
