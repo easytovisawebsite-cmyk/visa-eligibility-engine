@@ -46,9 +46,9 @@ export default async function handler(req, res) {
 
     if (req.method === "GET" && action === "lookups") {
       const [countries, purposes, passports] = await Promise.all([
-        fetchJSON("/data/lookups/countries.json"),
-        fetchJSON("/data/lookups/purposes.json"),
-        fetchJSON("/data/lookups/passport_types.json"),
+        fetchJSON("visa-engine/data/lookups/countries.json"),
+        fetchJSON("visa-engine/data/lookups/purposes.json"),
+        fetchJSON("visa-engine/data/lookups/passport_types.json"),
       ]);
       return res.status(200).json({ countries, purposes, passports });
     }
