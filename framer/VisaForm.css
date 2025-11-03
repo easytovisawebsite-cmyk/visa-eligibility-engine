@@ -1,0 +1,165 @@
+:root {
+    --visa-form-bg: #ffffff;
+    --visa-form-border: #d0d7e2;
+    --visa-form-border-hover: #6c63ff;
+    --visa-form-border-focus: #4c3ff6;
+    --visa-form-text: #1f2933;
+    --visa-form-muted: #6b7280;
+    --visa-form-shadow: 0 12px 30px rgba(76, 63, 246, 0.12);
+    --visa-form-radius: 14px;
+    --visa-form-transition: 160ms ease;
+    --visa-form-error: #d93939;
+    --visa-form-success: #0f9d58;
+    --visa-form-select-height: 52px;
+}
+
+.visa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+    border-radius: calc(var(--visa-form-radius) + 4px);
+    background: linear-gradient(145deg, #f5f7ff 0%, #eef2ff 45%, #ffffff 100%);
+    color: var(--visa-form-text);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    max-width: 440px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.visa-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.visa-form__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--visa-form-muted);
+}
+
+.visa-form__select-wrapper {
+    position: relative;
+}
+
+.visa-form__select-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    border: 2px solid transparent;
+    border-bottom-color: currentColor;
+    border-right-color: currentColor;
+    color: var(--visa-form-border-hover);
+    pointer-events: none;
+    transition: color var(--visa-form-transition);
+}
+
+.visa-form__select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: var(--visa-form-select-height);
+    padding: 0 50px 0 18px;
+    border-radius: var(--visa-form-radius);
+    border: 1px solid var(--visa-form-border);
+    background: var(--visa-form-bg);
+    color: var(--visa-form-text);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+    transition: border-color var(--visa-form-transition),
+        box-shadow var(--visa-form-transition),
+        transform var(--visa-form-transition);
+}
+
+.visa-form__select:hover {
+    border-color: var(--visa-form-border-hover);
+    box-shadow: var(--visa-form-shadow);
+    transform: translateY(-1px);
+}
+
+.visa-form__select:focus {
+    outline: none;
+    border-color: var(--visa-form-border-focus);
+    box-shadow: 0 0 0 4px rgba(76, 63, 246, 0.18);
+}
+
+.visa-form__select:disabled {
+    color: rgba(31, 41, 51, 0.6);
+    border-color: rgba(208, 215, 226, 0.8);
+    background: rgba(245, 247, 255, 0.6);
+    cursor: not-allowed;
+}
+
+.visa-form__select:disabled:hover {
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    transform: none;
+}
+
+.visa-form__select option {
+    font-weight: 500;
+}
+
+.visa-form__error {
+    padding: 16px 20px;
+    border-radius: var(--visa-form-radius);
+    background: rgba(217, 57, 57, 0.12);
+    border: 1px solid rgba(217, 57, 57, 0.4);
+    color: var(--visa-form-error);
+    font-weight: 600;
+}
+
+.visa-form__submit {
+    align-self: flex-start;
+    padding: 12px 26px;
+    border-radius: calc(var(--visa-form-radius) - 4px);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(120deg, #6c63ff 0%, #4c3ff6 50%, #3c33d4 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(76, 63, 246, 0.25);
+    transition: transform var(--visa-form-transition),
+        box-shadow var(--visa-form-transition);
+}
+
+.visa-form__submit:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 18px 32px rgba(76, 63, 246, 0.3);
+}
+
+.visa-form__submit:active {
+    transform: translateY(0) scale(0.99);
+    box-shadow: 0 8px 18px rgba(76, 63, 246, 0.25);
+}
+
+.visa-form__submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(76, 63, 246, 0.3);
+}
+
+@media (max-width: 480px) {
+    .visa-form {
+        padding: 22px;
+        gap: 16px;
+    }
+
+    .visa-form__select {
+        height: 48px;
+        font-size: 0.95rem;
+        padding-left: 16px;
+        padding-right: 46px;
+    }
+}
