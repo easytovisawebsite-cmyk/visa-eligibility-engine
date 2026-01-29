@@ -88,6 +88,11 @@ module.exports = async (req, res) => {
         getJSON("/data/lookups/countries.json"),
       ]);
       return res.status(200).json({
+        fields: [
+          { key: "residence", label: "Residence" },
+          { key: "nationality", label: "Nationality" },
+          { key: "destination", label: "Destination" }
+        ],
         countries,
         source: GH_TOKEN ? "github-api" : "raw",
         base: GH_TOKEN
@@ -98,6 +103,14 @@ module.exports = async (req, res) => {
 
     if (action === "eligibility" && req.method === "POST") {
       const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const missingFields = ["residence", "nationality", "destination"].filter(
+        (field) => !body || !body[field]
+      );
+      if (missingFields.length) {
+        return res.status(400).json({
+          error: `Missing required fields: ${missingFields.join(", ")}`
+        });
+      }
       const rules = await getJSON("/data/rules/rules.v1.json");
       let result = { requires_visa: false, notes: "" };
       for (const r of rules.sort((a,b)=>(a.priority??999)-(b.priority??999))) {
