@@ -3,10 +3,8 @@
     "key": "rs_to_us_tourism",
     "priority": 100,
     "condition_json": {
-      "citizenship": ["RS"],
-      "destination": ["US"],
-      "purpose": ["TOURISM"],
-      "passport_type": ["ORDINARY"]
+      "nationality": ["RS"],
+      "destination": ["US"]
     },
     "outcome_json": { "requires_visa": true, "visa_type": "B-2", "notes": "Apply at US embassy" }
   },
@@ -14,10 +12,8 @@
     "key": "rs_to_de_tourism",
     "priority": 110,
     "condition_json": {
-      "citizenship": ["RS"],
-      "destination": ["DE"],
-      "purpose": ["TOURISM"],
-      "passport_type": ["ORDINARY"]
+      "nationality": ["RS"],
+      "destination": ["DE"]
     },
     "outcome_json": { "requires_visa": true, "visa_type": "Schengen C" }
   },
@@ -25,7 +21,7 @@
     "key": "rs_to_rs_tourism",
     "priority": 200,
     "condition_json": {
-      "citizenship": ["RS"],
+      "nationality": ["RS"],
       "destination": ["RS"]
     },
     "outcome_json": { "requires_visa": false }
