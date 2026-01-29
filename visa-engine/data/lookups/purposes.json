@@ -1,6 +1,6 @@
 [
-  { "code": "TOURISM", "name": "Turizam" },
-  { "code": "BUSINESS", "name": "Poslovno" },
-  { "code": "STUDY", "name": "Studije" },
-  { "code": "TRANSIT", "name": "Tranzit" }
+  { "code": "TOURISM", "name": "Tourism" },
+  { "code": "BUSINESS", "name": "Business" },
+  { "code": "STUDY", "name": "Study" },
+  { "code": "TRANSIT", "name": "Transit" }
 ]

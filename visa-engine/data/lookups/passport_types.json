@@ -1,5 +1,5 @@
 [
-  { "code": "ORDINARY", "name": "Običan pasoš" },
-  { "code": "DIPLOMATIC", "name": "Diplomatski pasoš" },
-  { "code": "OFFICIAL", "name": "Službeni pasoš" }
+  { "code": "ORDINARY", "name": "Ordinary passport" },
+  { "code": "DIPLOMATIC", "name": "Diplomatic passport" },
+  { "code": "OFFICIAL", "name": "Official passport" }
 ]

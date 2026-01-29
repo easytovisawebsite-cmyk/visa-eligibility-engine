@@ -66,11 +66,9 @@ async function getJSON(path) {
 
 const inList = (v, arr) => !arr || arr.length === 0 || (v && arr.includes(v));
 const matches = (input, cond) =>
-  inList(input.citizenship, cond.citizenship) &&
+  inList(input.nationality, cond.nationality) &&
   inList(input.residence,   cond.residence) &&
-  inList(input.destination, cond.destination) &&
-  inList(input.purpose,     cond.purpose) &&
-  inList(input.passport_type || "ORDINARY", cond.passport_type);
+  inList(input.destination, cond.destination);
 
 function setCors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -86,13 +84,11 @@ module.exports = async (req, res) => {
     const action = req.query.action || (req.method === "GET" ? "lookups" : "");
 
     if (action === "lookups") {
-      const [countries, purposes, passports] = await Promise.all([
+      const [countries] = await Promise.all([
         getJSON("/data/lookups/countries.json"),
-        getJSON("/data/lookups/purposes.json"),
-        getJSON("/data/lookups/passport_types.json"),
       ]);
       return res.status(200).json({
-        countries, purposes, passports,
+        countries,
         source: GH_TOKEN ? "github-api" : "raw",
         base: GH_TOKEN
           ? `${GH_OWNER}/${GH_REPO}@${GH_REF}/${GH_BASE_PATH}`

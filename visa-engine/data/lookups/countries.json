@@ -1,7 +1,7 @@
 [
-  { "code": "RS", "name": "Srbija" },
-  { "code": "DE", "name": "Nemačka" },
-  { "code": "US", "name": "Sjedinjene Države" },
-  { "code": "GB", "name": "Ujedinjeno Kraljevstvo" },
-  { "code": "FR", "name": "Francuska" }
+  { "code": "RS", "name": "Serbia" },
+  { "code": "DE", "name": "Germany" },
+  { "code": "US", "name": "United States" },
+  { "code": "GB", "name": "United Kingdom" },
+  { "code": "FR", "name": "France" }
 ]
