@@ -105,6 +105,20 @@ async function fetchViaGithubAPI(path) {
   }
 
   if (!json?.content || json.encoding !== "base64") {
+    if (json?.download_url) {
+      const rawResponse = await fetch(json.download_url, { cache: "no-store" });
+      if (!rawResponse.ok) {
+        const rawIssue = describeGithubApiIssue({
+          status: rawResponse.status,
+          apiUrl: json.download_url,
+          json: null,
+          text: await rawResponse.text(),
+          parsedOk: false
+        });
+        throw new Error(rawIssue);
+      }
+      return rawResponse.json();
+    }
     const issue = describeGithubApiIssue({
       status: r.status,
       apiUrl,
