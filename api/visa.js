@@ -35,6 +35,36 @@ async function fetchViaRaw(path) {
   return r.json();
 }
 
+function describeGithubApiIssue({ status, apiUrl, json, text, parsedOk }) {
+  const message = json?.message;
+  if (status === 403 && typeof message === "string") {
+    if (message.toLowerCase().includes("rate limit")) {
+      return `Rate limited (very common): ${JSON.stringify({ message })}`;
+    }
+    if (message.toLowerCase().includes("requires authentication")) {
+      return `Forbidden / requires auth: ${JSON.stringify({ message })}`;
+    }
+  }
+  if (status === 404 && typeof message === "string" && message.toLowerCase().includes("not found")) {
+    return `Not found (wrong URL/path/branch): ${JSON.stringify({ message })}`;
+  }
+  if (!parsedOk && typeof text === "string") {
+    const trimmed = text.trim();
+    if (trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
+      return "Returned HTML instead of JSON (bad URL or redirect)";
+    }
+  }
+  if (parsedOk) {
+    if (Array.isArray(json)) {
+      return "GitHub Contents API shape mismatch (expects a file but got a directory array)";
+    }
+    if (json && !json.content && json.type === "dir") {
+      return "GitHub Contents API shape mismatch (expects a file but got a directory object)";
+    }
+  }
+  return `GitHub API ${status} for ${apiUrl}${message ? `: ${message}` : ""}`;
+}
+
 async function fetchViaGithubAPI(path) {
   const contentPath = `${GH_BASE_PATH}/${path.replace(/^\/+/, "")}`;
   const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${contentPath}?ref=${encodeURIComponent(GH_REF)}`;
@@ -42,14 +72,49 @@ async function fetchViaGithubAPI(path) {
   if (GH_TOKEN) headers.Authorization = `Bearer ${GH_TOKEN}`;
 
   const r = await fetch(apiUrl, { headers, cache: "no-store" });
-  if (!r.ok) {
-    const detail = await readJsonOrText(r);
-    const detailText = detail.ok ? JSON.stringify(detail.json) : detail.text;
-    throw new Error(`GitHub API ${r.status} for ${apiUrl}${detailText ? `: ${detailText}` : ""}`);
+  const bodyText = await r.text();
+  let parsedOk = false;
+  let json = null;
+  try {
+    json = bodyText ? JSON.parse(bodyText) : {};
+    parsedOk = true;
+  } catch {
+    parsedOk = false;
   }
-  const data = await r.json();
-  if (!data?.content || data.encoding !== "base64") throw new Error("Unexpected GitHub API response");
-  const txt = Buffer.from(data.content, "base64").toString("utf8");
+
+  if (!r.ok) {
+    const issue = describeGithubApiIssue({
+      status: r.status,
+      apiUrl,
+      json,
+      text: bodyText,
+      parsedOk
+    });
+    throw new Error(issue);
+  }
+
+  if (!parsedOk) {
+    const issue = describeGithubApiIssue({
+      status: r.status,
+      apiUrl,
+      json,
+      text: bodyText,
+      parsedOk
+    });
+    throw new Error(issue);
+  }
+
+  if (!json?.content || json.encoding !== "base64") {
+    const issue = describeGithubApiIssue({
+      status: r.status,
+      apiUrl,
+      json,
+      text: bodyText,
+      parsedOk
+    });
+    throw new Error(issue);
+  }
+  const txt = Buffer.from(json.content, "base64").toString("utf8");
   return JSON.parse(txt);
 }
 
