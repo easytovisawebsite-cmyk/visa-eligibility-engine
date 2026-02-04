@@ -1,5 +1,6 @@
 [
-  { "code": "ORDINARY", "name": "Ordinary passport" },
-  { "code": "DIPLOMATIC", "name": "Diplomatic passport" },
-  { "code": "OFFICIAL", "name": "Official passport" }
+  {
+    "code": "ORDINARY",
+    "name": "Ordinary passport"
+  }
 ]
