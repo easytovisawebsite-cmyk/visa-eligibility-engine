@@ -8,6 +8,26 @@ const GH_REF = process.env.GITHUB_REF || "main";
 const GH_BASE_PATH = (process.env.GITHUB_BASE_PATH || "visa-engine").replace(/\/+$/, "");
 const GH_TOKEN = process.env.GITHUB_TOKEN || "";
 
+async function readJsonOrText(r) {
+  const text = await r.text();
+  try {
+    return { ok: true, json: text ? JSON.parse(text) : {} };
+  } catch {
+    return { ok: false, text };
+  }
+}
+
+async function githubFetchJson(githubUrl, headers) {
+  const r = await fetch(githubUrl, { headers, cache: "no-store" });
+  if (!r.ok) {
+    const detail = await readJsonOrText(r);
+    const detailText = detail.ok ? JSON.stringify(detail.json) : detail.text;
+    throw new Error(`GitHub API ${r.status} for ${githubUrl}${detailText ? `: ${detailText}` : ""}`);
+  }
+  const data = await r.json();
+  return { data };
+}
+
 function rawUrl(path) {
   return `${RAW_BASE}/${path.replace(/^\/+/, "")}`;
 }
@@ -16,7 +36,9 @@ async function fetchViaRaw(path) {
   const url = rawUrl(path);
   const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) {
-    const err = new Error(`RAW ${r.status}`);
+    const detail = await readJsonOrText(r);
+    const detailText = detail.ok ? JSON.stringify(detail.json) : detail.text;
+    const err = new Error(`RAW ${r.status}${detailText ? `: ${detailText}` : ""}`);
     err.status = r.status;
     err.url = url;
     throw err;
@@ -30,12 +52,26 @@ async function fetchViaGithubAPI(path) {
   const headers = { Accept: "application/vnd.github+json" };
   if (GH_TOKEN) headers.Authorization = `Bearer ${GH_TOKEN}`;
 
-  const r = await fetch(apiUrl, { headers, cache: "no-store" });
-  if (!r.ok) throw new Error(`GitHub API ${r.status} for ${apiUrl}`);
-  const data = await r.json();
-  if (!data?.content || data.encoding !== "base64") throw new Error("Unexpected GitHub API response");
-  const txt = Buffer.from(data.content, "base64").toString("utf8");
-  return JSON.parse(txt);
+  const { data } = await githubFetchJson(apiUrl, headers);
+
+  // Contents API:
+  // - directory => array
+  // - file => object with { content: "base64..." }
+  if (Array.isArray(data)) {
+    // directory listing
+    return data;
+  }
+
+  if (data && typeof data === "object" && typeof data.content === "string") {
+    // file content
+    const txt = Buffer.from(data.content, "base64").toString("utf8");
+    return JSON.parse(txt);
+  }
+
+  // This is the important part: show what we actually got
+  throw new Error(
+    `Unexpected GitHub API response shape: ${JSON.stringify(data).slice(0, 300)}`
+  );
 }
 
 
