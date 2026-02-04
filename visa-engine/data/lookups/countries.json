@@ -485,7 +485,7 @@
   },
   {
     "code": "MK",
-    "name": "N.Macedonia"
+    "name": "North Macedonia"
   },
   {
     "code": "NA",
@@ -522,10 +522,6 @@
   {
     "code": "KP",
     "name": "North Korea"
-  },
-  {
-    "code": "MK",
-    "name": "North Macedonia"
   },
   {
     "code": "NO",
@@ -582,10 +578,6 @@
   {
     "code": "RO",
     "name": "Romania"
-  },
-  {
-    "code": "RU",
-    "name": "Russia"
   },
   {
     "code": "RU",
@@ -737,7 +729,7 @@
   },
   {
     "code": "TR",
-    "name": "Turkey"
+    "name": "Türkiye"
   },
   {
     "code": "TM",
@@ -746,18 +738,6 @@
   {
     "code": "TV",
     "name": "Tuvalu"
-  },
-  {
-    "code": "TR",
-    "name": "Türkiye"
-  },
-  {
-    "code": "GB",
-    "name": "UK"
-  },
-  {
-    "code": "US",
-    "name": "US"
   },
   {
     "code": "UG",
