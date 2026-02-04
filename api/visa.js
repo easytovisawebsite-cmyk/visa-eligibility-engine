@@ -7,6 +7,7 @@ const GH_REPO = process.env.GITHUB_REPO || "visa-eligibility-engine";
 const GH_REF = process.env.GITHUB_REF || "main";
 const GH_BASE_PATH = (process.env.GITHUB_BASE_PATH || "visa-engine").replace(/\/+$/, "");
 const GH_TOKEN = process.env.GITHUB_TOKEN || "";
+const crypto = require("crypto");
 
 async function readJsonOrText(r) {
   const text = await r.text();
@@ -170,6 +171,12 @@ function setCors(res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
 
+function buildSelectionCode(input) {
+  const normalized = [input.nationality, input.residence, input.destination].join("|");
+  const digest = crypto.createHash("sha256").update(normalized).digest("hex");
+  return `VE-${digest.slice(0, 10).toUpperCase()}`;
+}
+
 module.exports = async (req, res) => {
   setCors(res);
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -210,7 +217,16 @@ module.exports = async (req, res) => {
       for (const r of rules.sort((a,b)=>(a.priority??999)-(b.priority??999))) {
         if (matches(body, r.condition_json)) { result = r.outcome_json; break; }
       }
-      return res.status(200).json({ input: body, ...result });
+      return res.status(200).json({
+        input: body,
+        selection_summary: {
+          nationality: body.nationality,
+          residence: body.residence,
+          destination: body.destination
+        },
+        selection_code: buildSelectionCode(body),
+        ...result
+      });
     }
 
     return res.status(200).json({ ok: true, hint: "Use ?action=lookups (GET) or ?action=eligibility (POST)" });
