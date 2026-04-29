@@ -134,20 +134,16 @@ function extractVisaInfo(raw: any): {
             "visaRequired",
         ]) ?? null
 
-    const notesTop =
-        pickStringDeep(payload, ["notes", "note", "message"]) || null
+    // Prefer notes_sr (Serbian); fall back to notes with English normalization
+    const notesSrTop = pickStringDeep(payload, ["notes_sr"]) || null
+    const notesEnTop = pickStringDeep(payload, ["notes", "note", "message"]) || null
+    const notesTop = notesSrTop ?? (notesEnTop ? normalizeNotes(notesEnTop) : null)
 
     if (requiresTop === false) {
-        return {
-            type: "Bez vize",
-            notes: notesTop ? normalizeNotes(notesTop) : null,
-        }
+        return { type: "Bez vize", notes: notesTop }
     }
     if (requiresTop === true) {
-        return {
-            type: "Potrebna viza",
-            notes: notesTop ? normalizeNotes(notesTop) : null,
-        }
+        return { type: "Potrebna viza", notes: notesTop }
     }
 
     // 3) support nested outcome_json (future-proof)
@@ -157,21 +153,16 @@ function extractVisaInfo(raw: any): {
             "outcome_json.requiresVisa",
         ]) ?? null
 
-    const notesNested =
-        pickStringDeep(payload, ["outcome_json.notes", "outcome_json.note"]) ||
-        null
+    const notesSrNested = pickStringDeep(payload, ["outcome_json.notes_sr"]) || null
+    const notesEnNested =
+        pickStringDeep(payload, ["outcome_json.notes", "outcome_json.note"]) || null
+    const notesNested = notesSrNested ?? (notesEnNested ? normalizeNotes(notesEnNested) : null)
 
     if (requiresNested === false) {
-        return {
-            type: "Bez vize",
-            notes: notesNested ? normalizeNotes(notesNested) : null,
-        }
+        return { type: "Bez vize", notes: notesNested }
     }
     if (requiresNested === true) {
-        return {
-            type: "Potrebna viza",
-            notes: notesNested ? normalizeNotes(notesNested) : null,
-        }
+        return { type: "Potrebna viza", notes: notesNested }
     }
 
     // 4) fallback decision/status fields
@@ -190,8 +181,8 @@ function extractVisaInfo(raw: any): {
     }
 
     // 5) last resort: notes only
-    if (notesTop) return { type: null, notes: normalizeNotes(notesTop) }
-    if (notesNested) return { type: null, notes: normalizeNotes(notesNested) }
+    if (notesTop) return { type: null, notes: notesTop }
+    if (notesNested) return { type: null, notes: notesNested }
 
     return { type: null, notes: null }
 }
