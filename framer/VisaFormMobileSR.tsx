@@ -958,7 +958,7 @@ addPropertyControls(VisaFormMobileSR, {
     lookupsPath: {
         type: ControlType.String,
         title: "Lookups Path",
-        defaultValue: "/api/visa?action=lookups",
+        defaultValue: "/api/visa?action=lookups&lang=sr",
     },
     eligibilityPath: {
         type: ControlType.String,

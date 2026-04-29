@@ -1,798 +1,997 @@
 [
   {
     "code": "AF",
-    "name": "Afghanistan"
+    "name": "Afghanistan",
+    "name_sr": "Avganistan"
   },
   {
     "code": "AL",
-    "name": "Albania"
+    "name": "Albania",
+    "name_sr": "Albanija"
   },
   {
     "code": "DZ",
-    "name": "Algeria"
+    "name": "Algeria",
+    "name_sr": "Alžir"
   },
   {
     "code": "AD",
-    "name": "Andorra"
+    "name": "Andorra",
+    "name_sr": "Andora"
   },
   {
     "code": "AO",
-    "name": "Angola"
+    "name": "Angola",
+    "name_sr": "Angola"
   },
   {
     "code": "AG",
-    "name": "Antigua and Barbuda"
+    "name": "Antigua and Barbuda",
+    "name_sr": "Antigva i Barbuda"
   },
   {
     "code": "AR",
-    "name": "Argentina"
+    "name": "Argentina",
+    "name_sr": "Argentina"
   },
   {
     "code": "AM",
-    "name": "Armenia"
+    "name": "Armenia",
+    "name_sr": "Jermenija"
   },
   {
     "code": "AU",
-    "name": "Australia"
+    "name": "Australia",
+    "name_sr": "Australija"
   },
   {
     "code": "AT",
-    "name": "Austria"
+    "name": "Austria",
+    "name_sr": "Austrija"
   },
   {
     "code": "AZ",
-    "name": "Azerbaijan"
+    "name": "Azerbaijan",
+    "name_sr": "Azerbejdžan"
   },
   {
     "code": "BS",
-    "name": "Bahamas"
+    "name": "Bahamas",
+    "name_sr": "Bahami"
   },
   {
     "code": "BH",
-    "name": "Bahrain"
+    "name": "Bahrain",
+    "name_sr": "Bahrein"
   },
   {
     "code": "BD",
-    "name": "Bangladesh"
+    "name": "Bangladesh",
+    "name_sr": "Bangladeš"
   },
   {
     "code": "BB",
-    "name": "Barbados"
+    "name": "Barbados",
+    "name_sr": "Barbados"
   },
   {
     "code": "BY",
-    "name": "Belarus"
+    "name": "Belarus",
+    "name_sr": "Belorusija"
   },
   {
     "code": "BE",
-    "name": "Belgium"
+    "name": "Belgium",
+    "name_sr": "Belgija"
   },
   {
     "code": "BZ",
-    "name": "Belize"
+    "name": "Belize",
+    "name_sr": "Belize"
   },
   {
     "code": "BJ",
-    "name": "Benin"
+    "name": "Benin",
+    "name_sr": "Benin"
   },
   {
     "code": "BT",
-    "name": "Bhutan"
+    "name": "Bhutan",
+    "name_sr": "Butan"
   },
   {
     "code": "BO",
-    "name": "Bolivia"
+    "name": "Bolivia",
+    "name_sr": "Bolivija"
   },
   {
     "code": "BA",
-    "name": "Bosnia and Herzegovina"
+    "name": "Bosnia and Herzegovina",
+    "name_sr": "Bosna i Hercegovina"
   },
   {
     "code": "BW",
-    "name": "Botswana"
+    "name": "Botswana",
+    "name_sr": "Bocvana"
   },
   {
     "code": "BR",
-    "name": "Brazil"
+    "name": "Brazil",
+    "name_sr": "Brazil"
   },
   {
     "code": "BN",
-    "name": "Brunei"
+    "name": "Brunei",
+    "name_sr": "Brunej"
   },
   {
     "code": "BG",
-    "name": "Bulgaria"
+    "name": "Bulgaria",
+    "name_sr": "Bugarska"
   },
   {
     "code": "BF",
-    "name": "Burkina Faso"
+    "name": "Burkina Faso",
+    "name_sr": "Burkina Faso"
   },
   {
     "code": "BI",
-    "name": "Burundi"
+    "name": "Burundi",
+    "name_sr": "Burundi"
   },
   {
     "code": "KH",
-    "name": "Cambodia"
+    "name": "Cambodia",
+    "name_sr": "Kambodža"
   },
   {
     "code": "CM",
-    "name": "Cameroon"
+    "name": "Cameroon",
+    "name_sr": "Kamerun"
   },
   {
     "code": "CA",
-    "name": "Canada"
+    "name": "Canada",
+    "name_sr": "Kanada"
   },
   {
     "code": "CV",
-    "name": "Cape Verde"
+    "name": "Cape Verde",
+    "name_sr": "Kabo Verde"
   },
   {
     "code": "CF",
-    "name": "Central African Republic"
+    "name": "Central African Republic",
+    "name_sr": "Centralnoafrička Republika"
   },
   {
     "code": "TD",
-    "name": "Chad"
+    "name": "Chad",
+    "name_sr": "Čad"
   },
   {
     "code": "CL",
-    "name": "Chile"
+    "name": "Chile",
+    "name_sr": "Čile"
   },
   {
     "code": "CN",
-    "name": "China"
+    "name": "China",
+    "name_sr": "Kina"
   },
   {
     "code": "CO",
-    "name": "Colombia"
+    "name": "Colombia",
+    "name_sr": "Kolumbija"
   },
   {
     "code": "KM",
-    "name": "Comoros"
+    "name": "Comoros",
+    "name_sr": "Komori"
   },
   {
     "code": "CG",
-    "name": "Congo"
+    "name": "Congo",
+    "name_sr": "Kongo"
   },
   {
     "code": "CD",
-    "name": "Congo (Dem. Rep.)"
+    "name": "Congo (Dem. Rep.)",
+    "name_sr": "Demokratska Republika Kongo"
   },
   {
     "code": "CR",
-    "name": "Costa Rica"
+    "name": "Costa Rica",
+    "name_sr": "Kostarika"
   },
   {
     "code": "CI",
-    "name": "Cote d'Ivoire (Ivory Coast)"
+    "name": "Cote d'Ivoire (Ivory Coast)",
+    "name_sr": "Obala Slonovače"
   },
   {
     "code": "HR",
-    "name": "Croatia"
+    "name": "Croatia",
+    "name_sr": "Hrvatska"
   },
   {
     "code": "CU",
-    "name": "Cuba"
+    "name": "Cuba",
+    "name_sr": "Kuba"
   },
   {
     "code": "CY",
-    "name": "Cyprus"
+    "name": "Cyprus",
+    "name_sr": "Kipar"
   },
   {
     "code": "CZ",
-    "name": "Czech Republic"
+    "name": "Czech Republic",
+    "name_sr": "Češka"
   },
   {
     "code": "DK",
-    "name": "Denmark"
+    "name": "Denmark",
+    "name_sr": "Danska"
   },
   {
     "code": "DJ",
-    "name": "Djibouti"
+    "name": "Djibouti",
+    "name_sr": "Džibuti"
   },
   {
     "code": "DM",
-    "name": "Dominica"
+    "name": "Dominica",
+    "name_sr": "Dominika"
   },
   {
     "code": "DO",
-    "name": "Dominican Republic"
+    "name": "Dominican Republic",
+    "name_sr": "Dominikanska Republika"
   },
   {
     "code": "EC",
-    "name": "Ecuador"
+    "name": "Ecuador",
+    "name_sr": "Ekvador"
   },
   {
     "code": "EG",
-    "name": "Egypt"
+    "name": "Egypt",
+    "name_sr": "Egipat"
   },
   {
     "code": "SV",
-    "name": "El Salvador"
+    "name": "El Salvador",
+    "name_sr": "Salvador"
   },
   {
     "code": "GQ",
-    "name": "Equatorial Guinea"
+    "name": "Equatorial Guinea",
+    "name_sr": "Ekvatorijalna Gvineja"
   },
   {
     "code": "ER",
-    "name": "Eritrea"
+    "name": "Eritrea",
+    "name_sr": "Eritreja"
   },
   {
     "code": "EE",
-    "name": "Estonia"
+    "name": "Estonia",
+    "name_sr": "Estonija"
   },
   {
     "code": "SZ",
-    "name": "Eswatini"
+    "name": "Eswatini",
+    "name_sr": "Svazilend"
   },
   {
     "code": "ET",
-    "name": "Ethiopia"
+    "name": "Ethiopia",
+    "name_sr": "Etiopija"
   },
   {
     "code": "FJ",
-    "name": "Fiji"
+    "name": "Fiji",
+    "name_sr": "Fidži"
   },
   {
     "code": "FI",
-    "name": "Finland"
+    "name": "Finland",
+    "name_sr": "Finska"
   },
   {
     "code": "FR",
-    "name": "France"
+    "name": "France",
+    "name_sr": "Francuska"
   },
   {
     "code": "GA",
-    "name": "Gabon"
+    "name": "Gabon",
+    "name_sr": "Gabon"
   },
   {
     "code": "GM",
-    "name": "Gambia"
+    "name": "Gambia",
+    "name_sr": "Gambija"
   },
   {
     "code": "GE",
-    "name": "Georgia"
+    "name": "Georgia",
+    "name_sr": "Gruzija"
   },
   {
     "code": "DE",
-    "name": "Germany"
+    "name": "Germany",
+    "name_sr": "Nemačka"
   },
   {
     "code": "GH",
-    "name": "Ghana"
+    "name": "Ghana",
+    "name_sr": "Gana"
   },
   {
     "code": "GR",
-    "name": "Greece"
+    "name": "Greece",
+    "name_sr": "Grčka"
   },
   {
     "code": "GD",
-    "name": "Grenada"
+    "name": "Grenada",
+    "name_sr": "Grenada"
   },
   {
     "code": "GT",
-    "name": "Guatemala"
+    "name": "Guatemala",
+    "name_sr": "Gvatemala"
   },
   {
     "code": "GN",
-    "name": "Guinea"
+    "name": "Guinea",
+    "name_sr": "Gvineja"
   },
   {
     "code": "GW",
-    "name": "Guinea-Bissau"
+    "name": "Guinea-Bissau",
+    "name_sr": "Gvineja Bisao"
   },
   {
     "code": "GY",
-    "name": "Guyana"
+    "name": "Guyana",
+    "name_sr": "Gvajana"
   },
   {
     "code": "HT",
-    "name": "Haiti"
+    "name": "Haiti",
+    "name_sr": "Haiti"
   },
   {
     "code": "HN",
-    "name": "Honduras"
+    "name": "Honduras",
+    "name_sr": "Honduras"
   },
   {
     "code": "HK",
-    "name": "Hong Kong"
+    "name": "Hong Kong",
+    "name_sr": "Hong Kong"
   },
   {
     "code": "HU",
-    "name": "Hungary"
+    "name": "Hungary",
+    "name_sr": "Mađarska"
   },
   {
     "code": "IS",
-    "name": "Iceland"
+    "name": "Iceland",
+    "name_sr": "Island"
   },
   {
     "code": "IN",
-    "name": "India"
+    "name": "India",
+    "name_sr": "Indija"
   },
   {
     "code": "ID",
-    "name": "Indonesia"
+    "name": "Indonesia",
+    "name_sr": "Indonezija"
   },
   {
     "code": "IR",
-    "name": "Iran"
+    "name": "Iran",
+    "name_sr": "Iran"
   },
   {
     "code": "IQ",
-    "name": "Iraq"
+    "name": "Iraq",
+    "name_sr": "Irak"
   },
   {
     "code": "IE",
-    "name": "Ireland"
+    "name": "Ireland",
+    "name_sr": "Irska"
   },
   {
     "code": "IL",
-    "name": "Israel"
+    "name": "Israel",
+    "name_sr": "Izrael"
   },
   {
     "code": "IT",
-    "name": "Italy"
+    "name": "Italy",
+    "name_sr": "Italija"
   },
   {
     "code": "JM",
-    "name": "Jamaica"
+    "name": "Jamaica",
+    "name_sr": "Jamajka"
   },
   {
     "code": "JP",
-    "name": "Japan"
+    "name": "Japan",
+    "name_sr": "Japan"
   },
   {
     "code": "JO",
-    "name": "Jordan"
+    "name": "Jordan",
+    "name_sr": "Jordan"
   },
   {
     "code": "KZ",
-    "name": "Kazakhstan"
+    "name": "Kazakhstan",
+    "name_sr": "Kazahstan"
   },
   {
     "code": "KE",
-    "name": "Kenya"
+    "name": "Kenya",
+    "name_sr": "Kenija"
   },
   {
     "code": "KI",
-    "name": "Kiribati"
+    "name": "Kiribati",
+    "name_sr": "Kiribati"
   },
   {
     "code": "XK",
-    "name": "Kosovo"
+    "name": "Kosovo",
+    "name_sr": "Kosovo"
   },
   {
     "code": "KW",
-    "name": "Kuwait"
+    "name": "Kuwait",
+    "name_sr": "Kuvajt"
   },
   {
     "code": "KG",
-    "name": "Kyrgyzstan"
+    "name": "Kyrgyzstan",
+    "name_sr": "Kirgistan"
   },
   {
     "code": "LA",
-    "name": "Laos"
+    "name": "Laos",
+    "name_sr": "Laos"
   },
   {
     "code": "LV",
-    "name": "Latvia"
+    "name": "Latvia",
+    "name_sr": "Letonija"
   },
   {
     "code": "LB",
-    "name": "Lebanon"
+    "name": "Lebanon",
+    "name_sr": "Liban"
   },
   {
     "code": "LS",
-    "name": "Lesotho"
+    "name": "Lesotho",
+    "name_sr": "Lesoto"
   },
   {
     "code": "LR",
-    "name": "Liberia"
+    "name": "Liberia",
+    "name_sr": "Liberija"
   },
   {
     "code": "LY",
-    "name": "Libya"
+    "name": "Libya",
+    "name_sr": "Libija"
   },
   {
     "code": "LI",
-    "name": "Liechtenstein"
+    "name": "Liechtenstein",
+    "name_sr": "Lihtenštajn"
   },
   {
     "code": "LT",
-    "name": "Lithuania"
+    "name": "Lithuania",
+    "name_sr": "Litvanija"
   },
   {
     "code": "LU",
-    "name": "Luxembourg"
+    "name": "Luxembourg",
+    "name_sr": "Luksemburg"
   },
   {
     "code": "MO",
-    "name": "Macao"
+    "name": "Macao",
+    "name_sr": "Makao"
   },
   {
     "code": "MG",
-    "name": "Madagascar"
+    "name": "Madagascar",
+    "name_sr": "Madagaskar"
   },
   {
     "code": "MW",
-    "name": "Malawi"
+    "name": "Malawi",
+    "name_sr": "Malavi"
   },
   {
     "code": "MY",
-    "name": "Malaysia"
+    "name": "Malaysia",
+    "name_sr": "Malezija"
   },
   {
     "code": "MV",
-    "name": "Maldives"
+    "name": "Maldives",
+    "name_sr": "Maldivi"
   },
   {
     "code": "ML",
-    "name": "Mali"
+    "name": "Mali",
+    "name_sr": "Mali"
   },
   {
     "code": "MT",
-    "name": "Malta"
+    "name": "Malta",
+    "name_sr": "Malta"
   },
   {
     "code": "MH",
-    "name": "Marshall Islands"
+    "name": "Marshall Islands",
+    "name_sr": "Maršalska Ostrva"
   },
   {
     "code": "MR",
-    "name": "Mauritania"
+    "name": "Mauritania",
+    "name_sr": "Mauritanija"
   },
   {
     "code": "MU",
-    "name": "Mauritius"
+    "name": "Mauritius",
+    "name_sr": "Mauricijus"
   },
   {
     "code": "MX",
-    "name": "Mexico"
+    "name": "Mexico",
+    "name_sr": "Meksiko"
   },
   {
     "code": "FM",
-    "name": "Micronesia"
+    "name": "Micronesia",
+    "name_sr": "Mikronezija"
   },
   {
     "code": "MD",
-    "name": "Moldova"
+    "name": "Moldova",
+    "name_sr": "Moldavija"
   },
   {
     "code": "MC",
-    "name": "Monaco"
+    "name": "Monaco",
+    "name_sr": "Monako"
   },
   {
     "code": "MN",
-    "name": "Mongolia"
+    "name": "Mongolia",
+    "name_sr": "Mongolija"
   },
   {
     "code": "ME",
-    "name": "Montenegro"
+    "name": "Montenegro",
+    "name_sr": "Crna Gora"
   },
   {
     "code": "MA",
-    "name": "Morocco"
+    "name": "Morocco",
+    "name_sr": "Maroko"
   },
   {
     "code": "MZ",
-    "name": "Mozambique"
+    "name": "Mozambique",
+    "name_sr": "Mozambik"
   },
   {
     "code": "MM",
-    "name": "Myanmar"
+    "name": "Myanmar",
+    "name_sr": "Mijanmar"
   },
   {
     "code": "MK",
-    "name": "North Macedonia"
+    "name": "North Macedonia",
+    "name_sr": "Severna Makedonija"
   },
   {
     "code": "NA",
-    "name": "Namibia"
+    "name": "Namibia",
+    "name_sr": "Namibija"
   },
   {
     "code": "NR",
-    "name": "Nauru"
+    "name": "Nauru",
+    "name_sr": "Nauru"
   },
   {
     "code": "NP",
-    "name": "Nepal"
+    "name": "Nepal",
+    "name_sr": "Nepal"
   },
   {
     "code": "NL",
-    "name": "Netherlands"
+    "name": "Netherlands",
+    "name_sr": "Holandija"
   },
   {
     "code": "NZ",
-    "name": "New Zealand"
+    "name": "New Zealand",
+    "name_sr": "Novi Zeland"
   },
   {
     "code": "NI",
-    "name": "Nicaragua"
+    "name": "Nicaragua",
+    "name_sr": "Nikaragva"
   },
   {
     "code": "NE",
-    "name": "Niger"
+    "name": "Niger",
+    "name_sr": "Niger"
   },
   {
     "code": "NG",
-    "name": "Nigeria"
+    "name": "Nigeria",
+    "name_sr": "Nigerija"
   },
   {
     "code": "KP",
-    "name": "North Korea"
+    "name": "North Korea",
+    "name_sr": "Severna Koreja"
   },
   {
     "code": "NO",
-    "name": "Norway"
+    "name": "Norway",
+    "name_sr": "Norveška"
   },
   {
     "code": "OM",
-    "name": "Oman"
+    "name": "Oman",
+    "name_sr": "Oman"
   },
   {
     "code": "PK",
-    "name": "Pakistan"
+    "name": "Pakistan",
+    "name_sr": "Pakistan"
   },
   {
     "code": "PW",
-    "name": "Palau"
+    "name": "Palau",
+    "name_sr": "Palau"
   },
   {
     "code": "PS",
-    "name": "Palestinian Territories"
+    "name": "Palestinian Territories",
+    "name_sr": "Palestinska Teritorija"
   },
   {
     "code": "PA",
-    "name": "Panama"
+    "name": "Panama",
+    "name_sr": "Panama"
   },
   {
     "code": "PG",
-    "name": "Papua New Guinea"
+    "name": "Papua New Guinea",
+    "name_sr": "Papua Nova Gvineja"
   },
   {
     "code": "PY",
-    "name": "Paraguay"
+    "name": "Paraguay",
+    "name_sr": "Paragvaj"
   },
   {
     "code": "PE",
-    "name": "Peru"
+    "name": "Peru",
+    "name_sr": "Peru"
   },
   {
     "code": "PH",
-    "name": "Philippines"
+    "name": "Philippines",
+    "name_sr": "Filipini"
   },
   {
     "code": "PL",
-    "name": "Poland"
+    "name": "Poland",
+    "name_sr": "Poljska"
   },
   {
     "code": "PT",
-    "name": "Portugal"
+    "name": "Portugal",
+    "name_sr": "Portugalija"
   },
   {
     "code": "QA",
-    "name": "Qatar"
+    "name": "Qatar",
+    "name_sr": "Katar"
   },
   {
     "code": "RO",
-    "name": "Romania"
+    "name": "Romania",
+    "name_sr": "Rumunija"
   },
   {
     "code": "RU",
-    "name": "Russian Federation"
+    "name": "Russian Federation",
+    "name_sr": "Rusija"
   },
   {
     "code": "RW",
-    "name": "Rwanda"
+    "name": "Rwanda",
+    "name_sr": "Ruanda"
   },
   {
     "code": "KN",
-    "name": "Saint Kitts and Nevis"
+    "name": "Saint Kitts and Nevis",
+    "name_sr": "Sveti Kits i Nevis"
   },
   {
     "code": "LC",
-    "name": "Saint Lucia"
+    "name": "Saint Lucia",
+    "name_sr": "Sveta Lucija"
   },
   {
     "code": "WS",
-    "name": "Samoa"
+    "name": "Samoa",
+    "name_sr": "Samoa"
   },
   {
     "code": "SM",
-    "name": "San Marino"
+    "name": "San Marino",
+    "name_sr": "San Marino"
   },
   {
     "code": "ST",
-    "name": "Sao Tome and Principe"
+    "name": "Sao Tome and Principe",
+    "name_sr": "Sao Tome i Principe"
   },
   {
     "code": "SA",
-    "name": "Saudi Arabia"
+    "name": "Saudi Arabia",
+    "name_sr": "Saudijska Arabija"
   },
   {
     "code": "SN",
-    "name": "Senegal"
+    "name": "Senegal",
+    "name_sr": "Senegal"
   },
   {
     "code": "RS",
-    "name": "Serbia"
+    "name": "Serbia",
+    "name_sr": "Srbija"
   },
   {
     "code": "SC",
-    "name": "Seychelles"
+    "name": "Seychelles",
+    "name_sr": "Sejšeli"
   },
   {
     "code": "SL",
-    "name": "Sierra Leone"
+    "name": "Sierra Leone",
+    "name_sr": "Sijera Leone"
   },
   {
     "code": "SG",
-    "name": "Singapore"
+    "name": "Singapore",
+    "name_sr": "Singapur"
   },
   {
     "code": "SK",
-    "name": "Slovakia"
+    "name": "Slovakia",
+    "name_sr": "Slovačka"
   },
   {
     "code": "SI",
-    "name": "Slovenia"
+    "name": "Slovenia",
+    "name_sr": "Slovenija"
   },
   {
     "code": "SB",
-    "name": "Solomon Islands"
+    "name": "Solomon Islands",
+    "name_sr": "Solomonska Ostrva"
   },
   {
     "code": "SO",
-    "name": "Somalia"
+    "name": "Somalia",
+    "name_sr": "Somalija"
   },
   {
     "code": "ZA",
-    "name": "South Africa"
+    "name": "South Africa",
+    "name_sr": "Južnoafrička Republika"
   },
   {
     "code": "KR",
-    "name": "South Korea"
+    "name": "South Korea",
+    "name_sr": "Južna Koreja"
   },
   {
     "code": "SS",
-    "name": "South Sudan"
+    "name": "South Sudan",
+    "name_sr": "Južni Sudan"
   },
   {
     "code": "ES",
-    "name": "Spain"
+    "name": "Spain",
+    "name_sr": "Španija"
   },
   {
     "code": "LK",
-    "name": "Sri Lanka"
+    "name": "Sri Lanka",
+    "name_sr": "Šri Lanka"
   },
   {
     "code": "VC",
-    "name": "St. Vincent and the Grenadines"
+    "name": "St. Vincent and the Grenadines",
+    "name_sr": "Sveti Vinsent i Grenadini"
   },
   {
     "code": "SD",
-    "name": "Sudan"
+    "name": "Sudan",
+    "name_sr": "Sudan"
   },
   {
     "code": "SR",
-    "name": "Suriname"
+    "name": "Suriname",
+    "name_sr": "Surinam"
   },
   {
     "code": "SE",
-    "name": "Sweden"
+    "name": "Sweden",
+    "name_sr": "Švedska"
   },
   {
     "code": "CH",
-    "name": "Switzerland"
+    "name": "Switzerland",
+    "name_sr": "Švajcarska"
   },
   {
     "code": "SY",
-    "name": "Syria"
+    "name": "Syria",
+    "name_sr": "Sirija"
   },
   {
     "code": "TW",
-    "name": "Taiwan"
+    "name": "Taiwan",
+    "name_sr": "Tajvan"
   },
   {
     "code": "TJ",
-    "name": "Tajikistan"
+    "name": "Tajikistan",
+    "name_sr": "Tadžikistan"
   },
   {
     "code": "TZ",
-    "name": "Tanzania"
+    "name": "Tanzania",
+    "name_sr": "Tanzanija"
   },
   {
     "code": "TH",
-    "name": "Thailand"
+    "name": "Thailand",
+    "name_sr": "Tajland"
   },
   {
     "code": "TL",
-    "name": "Timor-Leste"
+    "name": "Timor-Leste",
+    "name_sr": "Istočni Timor"
   },
   {
     "code": "TG",
-    "name": "Togo"
+    "name": "Togo",
+    "name_sr": "Togo"
   },
   {
     "code": "TO",
-    "name": "Tonga"
+    "name": "Tonga",
+    "name_sr": "Tonga"
   },
   {
     "code": "TT",
-    "name": "Trinidad and Tobago"
+    "name": "Trinidad and Tobago",
+    "name_sr": "Trinidad i Tobago"
   },
   {
     "code": "TN",
-    "name": "Tunisia"
+    "name": "Tunisia",
+    "name_sr": "Tunis"
   },
   {
     "code": "TR",
-    "name": "Türkiye"
+    "name": "Türkiye",
+    "name_sr": "Turska"
   },
   {
     "code": "TM",
-    "name": "Turkmenistan"
+    "name": "Turkmenistan",
+    "name_sr": "Turkmenistan"
   },
   {
     "code": "TV",
-    "name": "Tuvalu"
+    "name": "Tuvalu",
+    "name_sr": "Tuvalu"
   },
   {
     "code": "UG",
-    "name": "Uganda"
+    "name": "Uganda",
+    "name_sr": "Uganda"
   },
   {
     "code": "UA",
-    "name": "Ukraine"
+    "name": "Ukraine",
+    "name_sr": "Ukrajina"
   },
   {
     "code": "AE",
-    "name": "United Arab Emirates"
+    "name": "United Arab Emirates",
+    "name_sr": "Ujedinjeni Arapski Emirati"
   },
   {
     "code": "GB",
-    "name": "United Kingdom"
+    "name": "United Kingdom",
+    "name_sr": "Ujedinjeno Kraljevstvo"
   },
   {
     "code": "US",
-    "name": "United States of America"
+    "name": "United States of America",
+    "name_sr": "Sjedinjene Američke Države"
   },
   {
     "code": "UY",
-    "name": "Uruguay"
+    "name": "Uruguay",
+    "name_sr": "Urugvaj"
   },
   {
     "code": "UZ",
-    "name": "Uzbekistan"
+    "name": "Uzbekistan",
+    "name_sr": "Uzbekistan"
   },
   {
     "code": "VU",
-    "name": "Vanuatu"
+    "name": "Vanuatu",
+    "name_sr": "Vanuatu"
   },
   {
     "code": "VA",
-    "name": "Vatican City"
+    "name": "Vatican City",
+    "name_sr": "Vatikan"
   },
   {
     "code": "VE",
-    "name": "Venezuela"
+    "name": "Venezuela",
+    "name_sr": "Venecuela"
   },
   {
     "code": "VN",
-    "name": "Viet Nam"
+    "name": "Viet Nam",
+    "name_sr": "Vijetnam"
   },
   {
     "code": "YE",
-    "name": "Yemen"
+    "name": "Yemen",
+    "name_sr": "Jemen"
   },
   {
     "code": "ZM",
-    "name": "Zambia"
+    "name": "Zambia",
+    "name_sr": "Zambija"
   },
   {
     "code": "ZW",
-    "name": "Zimbabwe"
+    "name": "Zimbabwe",
+    "name_sr": "Zimbabve"
   }
 ]

@@ -185,14 +185,21 @@ module.exports = async (req, res) => {
     const action = req.query.action || (req.method === "GET" ? "lookups" : "");
 
     if (action === "lookups") {
-      const [countries] = await Promise.all([
+      const lang = (req.query.lang || "en").toLowerCase();
+      const [rawCountries] = await Promise.all([
         getJSON("/data/lookups/countries.json"),
       ]);
+      const countries = lang === "sr"
+        ? rawCountries.map(({ code, name, name_sr }) => ({
+            code,
+            name: name_sr || name,
+          }))
+        : rawCountries.map(({ code, name }) => ({ code, name }));
       return res.status(200).json({
         fields: [
-          { key: "residence", label: "Residence" },
-          { key: "nationality", label: "Nationality" },
-          { key: "destination", label: "Destination" }
+          { key: "residence", label: lang === "sr" ? "Zemlja boravka" : "Residence" },
+          { key: "nationality", label: lang === "sr" ? "Državljanstvo" : "Nationality" },
+          { key: "destination", label: lang === "sr" ? "Odredište" : "Destination" }
         ],
         countries,
         source: GH_TOKEN ? "github-api" : "raw",
