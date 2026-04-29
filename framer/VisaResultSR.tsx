@@ -213,7 +213,7 @@ export default function VisaResultSR(props: VisaResultProps) {
 
     React.useEffect(() => {
         fetch(
-            "https://visa-eligibility-engine.vercel.app/api/visa?action=lookups"
+            "https://visa-eligibility-engine.vercel.app/api/visa?action=lookups&lang=sr"
         )
             .then((r) => r.json())
             .then((j) => setCountries(j.countries || []))
