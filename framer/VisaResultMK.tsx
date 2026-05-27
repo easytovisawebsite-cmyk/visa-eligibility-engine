@@ -50,15 +50,15 @@ function pickBoolDeep(obj: any, paths: string[]): boolean | null {
 }
 
 function normalizeNotesMK(s: string) {
-    return s.replace(/visa[\s–—-]?free/gi, "Без виза").replace(/visa[\s–—-]?required/gi, "Потребна виза").trim()
+    return s.replace(/visa[\s–—-]?free/gi, "Bez viza").replace(/visa[\s–—-]?required/gi, "Potrebna viza").trim()
 }
 
 function humanizeDecisionMK(input: string) {
     const s = input.toLowerCase()
-    if (s.includes("visa free") || s.includes("visa-free")) return "Без виза"
-    if (s.includes("on arrival") || s.includes("voa")) return "Виза при влез"
-    if (s.includes("evisa") || s.includes("e-visa")) return "еВиза"
-    if (s.includes("required")) return "Потребна виза"
+    if (s.includes("visa free") || s.includes("visa-free")) return "Bez viza"
+    if (s.includes("on arrival") || s.includes("voa")) return "Viza pri vlez"
+    if (s.includes("evisa") || s.includes("e-visa")) return "eViza"
+    if (s.includes("required")) return "Potrebna viza"
     return input
 }
 
@@ -72,16 +72,16 @@ function extractVisaInfo(raw: any): { type: string | null; notes: string | null 
     const notesEnTop = pickStringDeep(payload, ["notes", "note", "message"]) || null
     const notesTop = notesMkTop ?? (notesEnTop ? normalizeNotesMK(notesEnTop) : null)
 
-    if (requiresTop === false) return { type: "Без виза", notes: notesTop }
-    if (requiresTop === true) return { type: "Потребна виза", notes: notesTop }
+    if (requiresTop === false) return { type: "Bez viza", notes: notesTop }
+    if (requiresTop === true) return { type: "Potrebna viza", notes: notesTop }
 
     const requiresNested = pickBoolDeep(payload, ["outcome_json.requires_visa", "outcome_json.requiresVisa"]) ?? null
     const notesMkNested = pickStringDeep(payload, ["outcome_json.notes_mk"]) || null
     const notesEnNested = pickStringDeep(payload, ["outcome_json.notes", "outcome_json.note"]) || null
     const notesNested = notesMkNested ?? (notesEnNested ? normalizeNotesMK(notesEnNested) : null)
 
-    if (requiresNested === false) return { type: "Без виза", notes: notesNested }
-    if (requiresNested === true) return { type: "Потребна виза", notes: notesNested }
+    if (requiresNested === false) return { type: "Bez viza", notes: notesNested }
+    if (requiresNested === true) return { type: "Potrebna viza", notes: notesNested }
 
     const decision = pickStringDeep(payload, ["decision", "status", "result", "outcome", "visaStatus", "visa_status"]) || null
     if (decision) return { type: humanizeDecisionMK(decision), notes: null }
@@ -130,11 +130,11 @@ export default function VisaResultMK(props: VisaResultProps) {
     return (
         <div style={{ width: "100%", height: "100%", borderRadius: "18px", background: theme.colors.bg, display: "flex", justifyContent: "center", alignItems: "stretch", fontFamily: '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
             <div style={{ width: "100%", borderRadius: theme.radii.card, border: `1px solid ${theme.colors.border}`, padding: 24, textAlign: "center", display: "flex", flexDirection: "column" }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}>Вашиот избор</h2>
+                <h2 style={{ margin: 0, fontSize: 22 }}>Vashiot izbor</h2>
                 <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
-                    <Pill label="Земја на живеење" code={selection?.residence} />
-                    <Pill label="Државјанство" code={selection?.nationality} />
-                    <Pill label="Дестинација" code={selection?.destination} />
+                    <Pill label="Zemja na zhiveenje" code={selection?.residence} />
+                    <Pill label="Drzhavjanstvo" code={selection?.nationality} />
+                    <Pill label="Destinacija" code={selection?.destination} />
                 </div>
 
                 {visaType ? (
@@ -144,12 +144,12 @@ export default function VisaResultMK(props: VisaResultProps) {
                     </>
                 ) : (
                     <>
-                        <p style={{ marginTop: 24, color: theme.colors.text, fontSize: 24 }}>Не можевме да го одредиме точниот тип на виза за ова патување.</p>
+                        <p style={{ marginTop: 24, color: theme.colors.text, fontSize: 24 }}>Ne mozhevme da go odredime tochniot tip na viza za ova patuvanje.</p>
                         {visaNotes && <p style={{ marginTop: 12, marginBottom: 0, color: theme.colors.muted, fontSize: 14 }}>{visaNotes}</p>}
                     </>
                 )}
 
-                {!visaNotes && <p style={{ marginTop: 16, marginBottom: 16, color: theme.colors.muted, fontSize: 12 }}>Нема дополнителни услови или забелешки.</p>}
+                {!visaNotes && <p style={{ marginTop: 16, marginBottom: 16, color: theme.colors.muted, fontSize: 12 }}>Nema dopolnitelni uslovi ili zabeleshki.</p>}
 
                 {showDebugJson && raw && (
                     <pre style={{ fontSize: 12, background: "#f9fafb", padding: 12, borderRadius: 8, overflow: "auto", textAlign: "left", marginTop: 16 }}>
@@ -160,7 +160,7 @@ export default function VisaResultMK(props: VisaResultProps) {
                 <div style={{ flex: 1 }} />
                 <div style={{ display: "flex", justifyContent: "center", paddingBottom: 24 }}>
                     <button onClick={() => window.history.back()} style={{ padding: "16px 24px", borderRadius: theme.radii.pill, border: "1px solid #711955", background: theme.colors.cta, color: theme.colors.ctaText, fontWeight: 700, fontSize: 16, cursor: "pointer" }}>
-                        Почни повторно
+                        Pochni povtorno
                     </button>
                 </div>
             </div>

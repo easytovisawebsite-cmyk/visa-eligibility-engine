@@ -191,7 +191,7 @@ module.exports = async (req, res) => {
       ]);
       const langLabels = {
         sr: { residence: "Zemlja boravka", nationality: "Državljanstvo", destination: "Odredište" },
-        mk: { residence: "Земја на живеење", nationality: "Државјанство", destination: "Дестинација" },
+        mk: { residence: "Zemja na zhiveenje", nationality: "Drzhavjanstvo", destination: "Destinacija" },
         ka: { residence: "საცხოვრებელი ქვეყანა", nationality: "მოქალაქეობა", destination: "დანიშნულება" },
         sq: { residence: "Vendi i qëndrimit", nationality: "Shtetësia", destination: "Destinacioni" },
       };

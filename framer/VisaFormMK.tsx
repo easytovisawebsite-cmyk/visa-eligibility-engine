@@ -121,7 +121,7 @@ function filterOptions(options: Opt[], query: string) {
 }
 
 function Select(p: { id: string; value: string; onChange: (value: string) => void; options: Opt[]; placeholder?: string; showFlag?: boolean }) {
-    const { id, value, onChange, options, placeholder = "Изберете...", showFlag = false } = p
+    const { id, value, onChange, options, placeholder = "Izberete...", showFlag = false } = p
     const [open, setOpen] = React.useState(false)
     const [isHovered, setIsHovered] = React.useState(false)
     const [isFocused, setIsFocused] = React.useState(false)
@@ -218,7 +218,7 @@ function Select(p: { id: string; value: string; onChange: (value: string) => voi
                 <div style={styles.inputRow}>
                     <input id={id} ref={inputRef}
                         style={{ ...styles.input, fontWeight: selectedOption ? 600 : 500, color: selectedOption || query ? theme.colors.text : theme.colors.placeholder }}
-                        value={query} placeholder={isDisabled ? "Вчитување…" : placeholder} disabled={isDisabled}
+                        value={query} placeholder={isDisabled ? "Vchituvanje…" : placeholder} disabled={isDisabled}
                         onFocus={() => { if (isDisabled) return; setIsFocused(true); setOpen(true); requestAnimationFrame(() => inputRef.current?.select()) }}
                         onBlur={() => setIsFocused(false)}
                         onChange={(e) => { setQuery(e.target.value); setOpen(true); setActiveIndex(0) }}
@@ -228,7 +228,7 @@ function Select(p: { id: string; value: string; onChange: (value: string) => voi
             </div>
             <div id={`${id}-listbox`} ref={listRef} style={menuStyle} role="listbox" aria-hidden={!open}>
                 {filtered.length === 0 ? (
-                    <div style={{ padding: "10px 16px", color: theme.colors.muted, fontSize: "0.95rem" }}>Нема резултати</div>
+                    <div style={{ padding: "10px 16px", color: theme.colors.muted, fontSize: "0.95rem" }}>Nema rezultati</div>
                 ) : (
                     filtered.map((option, idx) => {
                         const isSelected = option.code === value
@@ -277,10 +277,10 @@ export default function VisaFormDesktopMK(props: VisaFormProps) {
                 const r = await fetch(joinUrl(apiBase, lookupsPath), { method: "GET", headers: { Accept: "application/json" } })
                 const text = await r.text()
                 const j = text ? JSON.parse(text) : {}
-                if (!r.ok) throw new Error(j?.error || `Грешка при вчитување (${r.status})`)
+                if (!r.ok) throw new Error(j?.error || `Greshka pri vchituvanje (${r.status})`)
                 setCountries(Array.isArray(j.countries) ? j.countries : [])
             } catch (e: any) {
-                setError(e?.message || "Грешка при вчитување на податоците.")
+                setError(e?.message || "Greshka pri vchituvanje na podatocite.")
             } finally {
                 setLoading(false)
             }
@@ -309,11 +309,11 @@ export default function VisaFormDesktopMK(props: VisaFormProps) {
             })
             const text = await r.text()
             const j = text ? JSON.parse(text) : {}
-            if (!r.ok) throw new Error(j?.error || `Грешка на серверот (${r.status})`)
+            if (!r.ok) throw new Error(j?.error || `Greshka na serverot (${r.status})`)
             sessionStorage.setItem("visa_result", JSON.stringify(j))
             window.location.href = resultPath || "/visa-result"
         } catch (e: any) {
-            setError(e?.message || "Грешка при испраќање на барањето.")
+            setError(e?.message || "Greshka pri isprakjanje na baranjeto.")
         }
     }
 
@@ -341,8 +341,8 @@ export default function VisaFormDesktopMK(props: VisaFormProps) {
         return (
             <div style={styles.loadingWrap}>
                 <div style={styles.loadingBox}>
-                    {loadingGifUrl ? <img src={loadingGifUrl} alt="Вчитување" style={{ width: 64, height: 64, objectFit: "contain" }} /> : null}
-                    <p style={styles.loadingText}>{loadingText || "Вчитување…"}</p>
+                    {loadingGifUrl ? <img src={loadingGifUrl} alt="Vchituvanje" style={{ width: 64, height: 64, objectFit: "contain" }} /> : null}
+                    <p style={styles.loadingText}>{loadingText || "Vchituvanje…"}</p>
                 </div>
             </div>
         )
@@ -354,22 +354,22 @@ export default function VisaFormDesktopMK(props: VisaFormProps) {
         <div style={styles.outer}>
             <div style={formStyle}>
                 <div style={fieldStyle}>
-                    <label style={labelStyle} htmlFor="residence-select-mk">Земја на живеење</label>
-                    <Select id="residence-select-mk" value={residence} onChange={setResidence} options={countries} showFlag placeholder="Изберете..." />
+                    <label style={labelStyle} htmlFor="residence-select-mk">Zemja na zhiveenje</label>
+                    <Select id="residence-select-mk" value={residence} onChange={setResidence} options={countries} showFlag placeholder="Izberete..." />
                 </div>
                 <div style={fieldStyle}>
-                    <label style={labelStyle} htmlFor="nationality-select-mk">Државјанство</label>
-                    <Select id="nationality-select-mk" value={nationality} onChange={setNationality} options={countries} showFlag placeholder="Изберете..." />
+                    <label style={labelStyle} htmlFor="nationality-select-mk">Drzhavjanstvo</label>
+                    <Select id="nationality-select-mk" value={nationality} onChange={setNationality} options={countries} showFlag placeholder="Izberete..." />
                 </div>
                 <div style={fieldStyle}>
-                    <label style={labelStyle} htmlFor="destination-select-mk">Дестинација</label>
-                    <Select id="destination-select-mk" value={destination} onChange={setDestination} options={countries} showFlag placeholder="Изберете..." />
+                    <label style={labelStyle} htmlFor="destination-select-mk">Destinacija</label>
+                    <Select id="destination-select-mk" value={destination} onChange={setDestination} options={countries} showFlag placeholder="Izberete..." />
                 </div>
                 <button style={submitStyle} onClick={onSubmit} disabled={!isReady}
                     onMouseEnter={() => setSubmitHover(true)} onMouseLeave={() => { setSubmitHover(false); setSubmitActive(false) }}
                     onMouseDown={() => isReady && setSubmitActive(true)} onMouseUp={() => setSubmitActive(false)}
                     onBlur={() => setSubmitFocused(false)} onFocus={() => setSubmitFocused(true)}>
-                    <span>Најди виза</span>
+                    <span>Najdi viza</span>
                     <span style={iconCircleStyle} aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ display: "block", transform: arrowTransform, transition: `transform ${theme.transition}` }}>
                             <path d="M8 16L16 8" stroke={theme.colors.cta} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -388,5 +388,5 @@ addPropertyControls(VisaFormDesktopMK, {
     eligibilityPath: { type: ControlType.String, title: "Eligibility Path", defaultValue: "/api/visa?action=eligibility" },
     resultPath: { type: ControlType.String, title: "Result Page Path", defaultValue: "/visa-result" },
     loadingGifUrl: { type: ControlType.String, title: "Loading GIF URL", defaultValue: "" },
-    loadingText: { type: ControlType.String, title: "Loading Text", defaultValue: "Вчитување…" },
+    loadingText: { type: ControlType.String, title: "Loading Text", defaultValue: "Vchituvanje…" },
 })
