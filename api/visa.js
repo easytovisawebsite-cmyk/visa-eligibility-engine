@@ -189,17 +189,22 @@ module.exports = async (req, res) => {
       const [rawCountries] = await Promise.all([
         getJSON("/data/lookups/countries.json"),
       ]);
-      const countries = lang === "sr"
-        ? rawCountries.map(({ code, name, name_sr }) => ({
-            code,
-            name: name_sr || name,
-          }))
+      const langLabels = {
+        sr: { residence: "Zemlja boravka", nationality: "Državljanstvo", destination: "Odredište" },
+        mk: { residence: "Земја на живеење", nationality: "Државјанство", destination: "Дестинација" },
+        ka: { residence: "საცხოვრებელი ქვეყანა", nationality: "მოქალაქეობა", destination: "დანიშნულება" },
+        sq: { residence: "Vendi i qëndrimit", nationality: "Shtetësia", destination: "Destinacioni" },
+      };
+      const nameField = `name_${lang}`;
+      const countries = (lang !== "en" && langLabels[lang])
+        ? rawCountries.map((c) => ({ code: c.code, name: c[nameField] || c.name }))
         : rawCountries.map(({ code, name }) => ({ code, name }));
+      const labels = langLabels[lang] || { residence: "Residence", nationality: "Nationality", destination: "Destination" };
       return res.status(200).json({
         fields: [
-          { key: "residence", label: lang === "sr" ? "Zemlja boravka" : "Residence" },
-          { key: "nationality", label: lang === "sr" ? "Državljanstvo" : "Nationality" },
-          { key: "destination", label: lang === "sr" ? "Odredište" : "Destination" }
+          { key: "residence", label: labels.residence },
+          { key: "nationality", label: labels.nationality },
+          { key: "destination", label: labels.destination }
         ],
         countries,
         source: GH_TOKEN ? "github-api" : "raw",

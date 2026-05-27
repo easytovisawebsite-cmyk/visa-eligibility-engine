@@ -1,0 +1,174 @@
+import * as React from "react"
+import { addPropertyControls, ControlType } from "framer"
+
+type VisaResultProps = { homeUrl: string; showDebugJson: boolean }
+type Selection = { residence?: string; nationality?: string; destination?: string }
+type Country = { code: string; name: string }
+
+const FLAG_BASE_URL = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3"
+
+const theme = {
+    colors: {
+        bg: "#ffffff", text: "#1f2933", muted: "#6b7280", border: "#e5e7eb",
+        pillBg: "rgba(113, 25, 85, 0.08)", pillText: "#711955",
+        cta: "#FFFFFF", ctaText: "#711955",
+        visaPillBg: "rgba(113, 25, 85, 0.12)", visaPillBorder: "rgba(113, 25, 85, 0.25)",
+    },
+    radii: { card: 16, pill: 9999 },
+}
+
+function getFlag(code?: string) { return code ? `${FLAG_BASE_URL}/${code.toLowerCase()}.svg` : null }
+
+function normalizePayload(raw: any) {
+    if (raw && typeof raw === "object") {
+        if (raw.result && typeof raw.result === "object") return raw.result
+        if (raw.data && typeof raw.data === "object") return raw.data
+    }
+    return raw
+}
+
+function pickStringDeep(obj: any, paths: string[]): string | null {
+    if (!obj) return null
+    for (const path of paths) {
+        const parts = path.split(".")
+        let cur: any = obj; let ok = true
+        for (const p of parts) { if (!cur || typeof cur !== "object" || !(p in cur)) { ok = false; break }; cur = cur[p] }
+        if (ok && typeof cur === "string" && cur.trim()) return cur.trim()
+    }
+    return null
+}
+
+function pickBoolDeep(obj: any, paths: string[]): boolean | null {
+    if (!obj) return null
+    for (const path of paths) {
+        const parts = path.split(".")
+        let cur: any = obj; let ok = true
+        for (const p of parts) { if (!cur || typeof cur !== "object" || !(p in cur)) { ok = false; break }; cur = cur[p] }
+        if (ok && typeof cur === "boolean") return cur
+    }
+    return null
+}
+
+function normalizeNotesKA(s: string) {
+    return s.replace(/visa[\s–—-]?free/gi, "უვიზო").replace(/visa[\s–—-]?required/gi, "ვიზა სავალდებულოა").trim()
+}
+
+function humanizeDecisionKA(input: string) {
+    const s = input.toLowerCase()
+    if (s.includes("visa free") || s.includes("visa-free")) return "უვიზო"
+    if (s.includes("on arrival") || s.includes("voa")) return "ვიზა ჩამოსვლისას"
+    if (s.includes("evisa") || s.includes("e-visa")) return "ელ-ვიზა"
+    if (s.includes("required")) return "ვიზა სავალდებულოა"
+    return input
+}
+
+function extractVisaInfo(raw: any): { type: string | null; notes: string | null } {
+    const payload = normalizePayload(raw)
+    const visaType = pickStringDeep(payload, ["visaType", "visa_type", "type", "method", "category", "visa.type", "visa.method"]) || null
+    if (visaType) return { type: humanizeDecisionKA(visaType), notes: null }
+
+    const requiresTop = pickBoolDeep(payload, ["requires_visa", "requiresVisa", "visa_required", "visaRequired"]) ?? null
+    const notesKaTop = pickStringDeep(payload, ["notes_ka"]) || null
+    const notesEnTop = pickStringDeep(payload, ["notes", "note", "message"]) || null
+    const notesTop = notesKaTop ?? (notesEnTop ? normalizeNotesKA(notesEnTop) : null)
+
+    if (requiresTop === false) return { type: "უვიზო", notes: notesTop }
+    if (requiresTop === true) return { type: "ვიზა სავალდებულოა", notes: notesTop }
+
+    const requiresNested = pickBoolDeep(payload, ["outcome_json.requires_visa", "outcome_json.requiresVisa"]) ?? null
+    const notesKaNested = pickStringDeep(payload, ["outcome_json.notes_ka"]) || null
+    const notesEnNested = pickStringDeep(payload, ["outcome_json.notes", "outcome_json.note"]) || null
+    const notesNested = notesKaNested ?? (notesEnNested ? normalizeNotesKA(notesEnNested) : null)
+
+    if (requiresNested === false) return { type: "უვიზო", notes: notesNested }
+    if (requiresNested === true) return { type: "ვიზა სავალდებულოა", notes: notesNested }
+
+    const decision = pickStringDeep(payload, ["decision", "status", "result", "outcome", "visaStatus", "visa_status"]) || null
+    if (decision) return { type: humanizeDecisionKA(decision), notes: null }
+    if (notesTop) return { type: null, notes: notesTop }
+    if (notesNested) return { type: null, notes: notesNested }
+    return { type: null, notes: null }
+}
+
+export default function VisaResultKA(props: VisaResultProps) {
+    const { showDebugJson } = props
+    const [selection, setSelection] = React.useState<Selection | null>(null)
+    const [countries, setCountries] = React.useState<Country[]>([])
+    const [raw, setRaw] = React.useState<any>(null)
+    const [visaType, setVisaType] = React.useState<string | null>(null)
+    const [visaNotes, setVisaNotes] = React.useState<string | null>(null)
+
+    React.useEffect(() => {
+        try {
+            const sel = sessionStorage.getItem("visa_selection")
+            const res = sessionStorage.getItem("visa_result")
+            if (sel) setSelection(JSON.parse(sel))
+            if (res) { const parsed = JSON.parse(res); setRaw(parsed); const info = extractVisaInfo(parsed); setVisaType(info.type); setVisaNotes(info.notes) }
+        } catch {}
+    }, [])
+
+    React.useEffect(() => {
+        fetch("https://visa-eligibility-engine.vercel.app/api/visa?action=lookups&lang=ka")
+            .then((r) => r.json()).then((j) => setCountries(j.countries || [])).catch(() => {})
+    }, [])
+
+    const nameFor = (code?: string) => countries.find((c) => c.code === code)?.name || code
+
+    const Pill = ({ label, code }: { label: string; code?: string }) => (
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 16px", borderRadius: theme.radii.pill, background: theme.colors.pillBg, color: theme.colors.pillText, fontWeight: 600 }}>
+            <span>{label}</span>
+            {code && (<><img src={getFlag(code) || ""} style={{ width: 22, height: 16, borderRadius: 3 }} alt="" aria-hidden="true" /><span style={{ fontWeight: 700, color: theme.colors.text }}>{nameFor(code)}</span></>)}
+        </div>
+    )
+
+    const VisaTypePill = ({ value }: { value: string }) => (
+        <div style={{ marginTop: 18, padding: "10px 18px", borderRadius: theme.radii.pill, background: theme.colors.visaPillBg, border: `1px solid ${theme.colors.visaPillBorder}`, fontWeight: 800, fontSize: 18, color: theme.colors.pillText, display: "inline-flex", alignSelf: "center" }}>
+            {value}
+        </div>
+    )
+
+    return (
+        <div style={{ width: "100%", height: "100%", borderRadius: "18px", background: theme.colors.bg, display: "flex", justifyContent: "center", alignItems: "stretch", fontFamily: '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
+            <div style={{ width: "100%", borderRadius: theme.radii.card, border: `1px solid ${theme.colors.border}`, padding: 24, textAlign: "center", display: "flex", flexDirection: "column" }}>
+                <h2 style={{ margin: 0, fontSize: 22 }}>თქვენი არჩევანი</h2>
+                <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
+                    <Pill label="საცხოვრებელი ქვეყანა" code={selection?.residence} />
+                    <Pill label="მოქალაქეობა" code={selection?.nationality} />
+                    <Pill label="დანიშნულება" code={selection?.destination} />
+                </div>
+
+                {visaType ? (
+                    <>
+                        <VisaTypePill value={visaType} />
+                        {visaNotes && <p style={{ marginTop: 12, marginBottom: 0, color: theme.colors.muted, fontSize: 14 }}>{visaNotes}</p>}
+                    </>
+                ) : (
+                    <>
+                        <p style={{ marginTop: 24, color: theme.colors.text, fontSize: 24 }}>ვერ განვსაზღვრეთ ამ მოგზაურობისთვის ვიზის ტიპი.</p>
+                        {visaNotes && <p style={{ marginTop: 12, marginBottom: 0, color: theme.colors.muted, fontSize: 14 }}>{visaNotes}</p>}
+                    </>
+                )}
+
+                {!visaNotes && <p style={{ marginTop: 16, marginBottom: 16, color: theme.colors.muted, fontSize: 12 }}>დამატებითი პირობები ან შენიშვნები არ არის.</p>}
+
+                {showDebugJson && raw && (
+                    <pre style={{ fontSize: 12, background: "#f9fafb", padding: 12, borderRadius: 8, overflow: "auto", textAlign: "left", marginTop: 16 }}>
+                        {JSON.stringify(raw, null, 2)}
+                    </pre>
+                )}
+
+                <div style={{ flex: 1 }} />
+                <div style={{ display: "flex", justifyContent: "center", paddingBottom: 24 }}>
+                    <button onClick={() => window.history.back()} style={{ padding: "16px 24px", borderRadius: theme.radii.pill, border: "1px solid #711955", background: theme.colors.cta, color: theme.colors.ctaText, fontWeight: 700, fontSize: 16, cursor: "pointer" }}>
+                        თავიდან დაწყება
+                    </button>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+addPropertyControls(VisaResultKA, {
+    homeUrl: { type: ControlType.String, title: "Home URL", defaultValue: "/" },
+    showDebugJson: { type: ControlType.Boolean, title: "Show Debug JSON", defaultValue: false },
+})
